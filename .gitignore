@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+android/app/build/
+android/app/.cxx/
+android/build/
+android/.cxx/
+android/.gradle/
+android/app/libs/*.aar
+android/app/libs/*.jar
+android/app/src/main/assets/index.android.bundle
+android/app/src/main/res/drawable-*/
+ios/build/
+*.apk
+*.aab
+netcase/
+
+# Generated RN shell files copied during CI (keep our custom files tracked)
+android/local.properties
+
+# Sensitive keys / captures (NEVER commit)
+*.key
+*.keystore
+*.jks
+*.pem
+*.crt
+*.pcap
+*.pcapng
+*.enc
+captures/
+exports/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

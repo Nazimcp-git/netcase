@@ -1,0 +1,72 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+react {
+    autolinkLibrariesWithApp()
+}
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.netscope"
+
+    defaultConfig {
+        applicationId "com.netscope"
+        minSdk 29          // Required for ConnectivityManager.getConnectionOwnerUid()
+        targetSdk rootProject.ext.targetSdkVersion
+        versionCode 6
+        versionName "0.6.0"
+
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"
+        }
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("com.facebook.react:hermes-android")
+
+    // Go gVisor netstack (Apache-2.0) built via native-engine/build-aar.sh in CI
+    implementation files("libs/netscope-engine.aar")
+
+    // SQLCipher Community Edition (BSD-style license — attributed in Settings -> Open Source Licenses)
+    implementation("net.zetetic:sqlcipher-android:4.21.0@aar")
+    implementation("androidx.sqlite:sqlite:2.7.0")
+
+    // Biometric lock & background coroutines
+    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+}
